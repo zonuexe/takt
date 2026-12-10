@@ -464,6 +464,7 @@ export const ProviderPermissionProfilesSchema = z.object({
   pi: ProviderPermissionProfileSchema.optional(),
   'deepseek-harness': ProviderPermissionProfileSchema.optional(),
   devin: ProviderPermissionProfileSchema.optional(),
+  muse: ProviderPermissionProfileSchema.optional(),
   mock: ProviderPermissionProfileSchema.optional(),
 }).strict().optional();
 

@@ -554,6 +554,8 @@
     "src/__tests__/mock-scenario-stream-chunks.test.ts",
     "src/__tests__/mock-scenario.test.ts",
     "src/__tests__/models.test.ts",
+    "src/__tests__/muse-client.integration.test.ts",
+    "src/__tests__/muse-provider.test.ts",
     "src/__tests__/notification-sound.test.ts",
     "src/__tests__/npmTestEntrypoint.test.ts",
     "src/__tests__/opencode-client-cleanup.test.ts",

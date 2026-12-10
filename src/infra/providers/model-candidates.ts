@@ -20,6 +20,7 @@ const EXEC_MODEL_CANDIDATES: Partial<Record<ProviderType, readonly string[]>> = 
   pi: [],
   'deepseek-harness': [DEEPSEEK_HARNESS_DEFAULT_MODEL],
   devin: ['swe-2-max', 'swe-2-high', 'swe-2-medium'],
+  muse: ['muse-wonder-1.0', 'muse-ember-1.1'],
   mock: ['mock-model'],
 };
 

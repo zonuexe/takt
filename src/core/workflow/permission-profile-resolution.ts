@@ -28,6 +28,7 @@ export const DEFAULT_PROVIDER_PERMISSION_PROFILES: ProviderPermissionProfiles = 
   pi: { defaultPermissionMode: DEFAULT_PROVIDER_PROFILE_PERMISSION_MODE },
   'deepseek-harness': { defaultPermissionMode: DEFAULT_PROVIDER_PROFILE_PERMISSION_MODE },
   devin: { defaultPermissionMode: DEFAULT_PROVIDER_PROFILE_PERMISSION_MODE },
+  muse: { defaultPermissionMode: DEFAULT_PROVIDER_PROFILE_PERMISSION_MODE },
   mock: { defaultPermissionMode: DEFAULT_PROVIDER_PROFILE_PERMISSION_MODE },
 };
 

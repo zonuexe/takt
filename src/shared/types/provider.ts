@@ -13,6 +13,7 @@ export const PROVIDER_TYPES = [
   'pi',
   'deepseek-harness',
   'devin',
+  'muse',
   'mock',
 ] as const;
 
