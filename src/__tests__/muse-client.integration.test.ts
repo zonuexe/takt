@@ -97,6 +97,17 @@ describe('callMuse against a stand-in muse acp server', () => {
     expect(entries.some((e) => e.method === 'session/load')).toBe(false);
   });
 
+  it.each([
+    ['readonly', ['acp', '--disable-write', '--disable-shell']],
+    ['edit', ['acp']],
+    ['full', ['acp']],
+  ] as const)('Given permissionMode %s, When spawned, Then the tool-removing flags match', async (permissionMode, argv) => {
+    const result = await callMuse('coder', 'hi', opts({ permissionMode }));
+
+    expect(result.status).toBe('done');
+    expect(log()[0]?.argv).toEqual(argv);
+  });
+
   it('Given a parent environment, When spawned, Then MUSE_*/META_API_KEY pass through and unrelated secrets do not', async () => {
     process.env.META_API_KEY = 'x';
     process.env.TAKT_TEST_UNRELATED_SECRET = 'y';

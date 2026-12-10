@@ -25,6 +25,11 @@ function buildArgs(options: MuseCallOptions): string[] {
   if (options.model) {
     args.push('--model', options.model);
   }
+  // `muse acp` never asks for approval for these tools under its own rules, so the prompt alone
+  // does not keep a readonly step from writing. The flags remove the tools instead.
+  if (options.permissionMode === 'readonly') {
+    args.push('--disable-write', '--disable-shell');
+  }
   return args;
 }
 
