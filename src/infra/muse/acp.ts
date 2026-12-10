@@ -193,23 +193,12 @@ function sessionUpdateToStreamEvents(
   }
 }
 
-// `full` approves once; `edit` (or unset) approves only file-edit and
-// read-only tool kinds and rejects shell execution and unknown kinds;
-// `readonly` always rejects. `allow_always`-style options are never chosen
-// because they persist decisions into Muse's own configuration.
-const EDIT_MODE_ALLOWED_KINDS: ReadonlySet<string> = new Set([
-  'read', 'edit', 'delete', 'move', 'search', 'think', 'fetch',
-]);
-
-function isAllowed(permissionMode: PermissionMode | undefined, kind: ToolKind | null | undefined): boolean {
-  switch (permissionMode) {
-    case 'full':
-      return true;
-    case 'readonly':
-      return false;
-    default:
-      return kind !== undefined && kind !== null && EDIT_MODE_ALLOWED_KINDS.has(kind);
-  }
+// Same policy as the devin provider: only `full` approves, once. `edit`, `readonly` and an unset mode
+// reject every request, so an unattended run cannot widen what Muse may do beyond what the workflow
+// granted. Loosen `edit` only after observing which tool kinds Muse really asks about. `allow_always`
+// style options are never chosen because they persist decisions into Muse's own configuration.
+function isAllowed(permissionMode: PermissionMode | undefined, _kind: ToolKind | null | undefined): boolean {
+  return permissionMode === 'full';
 }
 
 function permissionOutcome(allow: boolean, options: PermissionOption[]): RequestPermissionResponse {

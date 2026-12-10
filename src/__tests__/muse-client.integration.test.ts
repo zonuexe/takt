@@ -131,9 +131,10 @@ describe('callMuse against a stand-in muse acp server', () => {
       expect(await answer('full', 'execute')).toBe('selected:allow-once');
     });
 
-    it('Given edit, When Muse asks permission, Then edits are allowed and shell execution is rejected', async () => {
-      expect(await answer('edit', 'edit')).toBe('selected:allow-once');
-      expect(await answer('edit', 'execute')).toBe('selected:reject-once');
+    it('Given edit, When Muse asks permission, Then every request is rejected, as with devin', async () => {
+      for (const kind of ['execute', 'edit', 'read', 'delete', 'other']) {
+        expect(await answer('edit', kind)).toBe('selected:reject-once');
+      }
     });
 
     it('Given no permission mode, When Muse asks for execution, Then it is rejected', async () => {
